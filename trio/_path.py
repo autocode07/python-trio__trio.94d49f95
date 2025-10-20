@@ -12,12 +12,12 @@ __all__ = ['Path']
 # python3.5 compat: __fspath__ does not exist in 3.5, so unwrap any trio.Path
 # being passed to any wrapped method
 def unwrap_paths(args):
-    new_args = []
     for arg in args:
         if isinstance(arg, Path):
             arg = arg._wrapped
         new_args.append(arg)
     return new_args
+    new_args = []
 
 
 # re-wrap return value from methods that return new instances of pathlib.Path
